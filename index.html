@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rishan Abebe | Data Science, Experimentation &amp; Causal Inference</title>
-  <meta name="description" content="Rishan Abebe: Economics and CS student at NYU Abu Dhabi and Data Science Intern at Talabat. Experimentation tooling, causal inference and product analytics." />
+  <meta name="description" content="Rishan Abebe: data scientist with an economics and computer science background (NYU Abu Dhabi) and Data Science Intern at Talabat. Experimentation tooling, causal inference and product analytics." />
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -57,7 +57,7 @@
       <h2 class="reveal">About</h2>
       <div class="card about reveal">
         <p>
-          I&rsquo;m an Economics student (minors in Computer Science and Applied Mathematics) graduating from NYU Abu Dhabi
+          I&rsquo;m a data scientist with a background in economics and computer science, graduating from NYU Abu Dhabi
           in December 2026. At Talabat, a food delivery platform in 9 countries, I look for where experimentation breaks down
           and build the tools to fix it.
         </p>
@@ -74,22 +74,22 @@
       <h2 class="reveal">Featured work</h2>
       <div class="featured">
         <article class="card reveal">
-          <span class="tag-line">Capstone &middot; in progress</span>
+          <span class="tag-line">Capstone &middot; Fall 2026</span>
           <h3>Surrogate index for long-term product impact</h3>
           <p>
-            Building a methodology that predicts long-term business outcomes from short-term experiment data,
-            using Talabat experiments and working with its data science team. The goal: ship/stop decisions
-            made weeks earlier without drifting from full long-term results.
+            An estimator that predicts a 72-day business outcome from an experiment&rsquo;s first 14 days, built on
+            Talabat experiments with its data science team, so ship/stop decisions need not wait for the full window.
+            Validated with randomization checks, A/A splits, bootstrap bias tests and CUPED variance reduction.
           </p>
-          <ul class="chips"><li>Causal inference</li><li>Experimentation</li><li>Surrogate indices</li></ul>
+          <ul class="chips"><li>Causal inference</li><li>Experimentation</li><li>Surrogate indices</li><li>CUPED</li></ul>
         </article>
         <article class="card reveal">
           <span class="tag-line">Research project</span>
           <h3>What does an early-career job loss cost?</h3>
           <p>
             Survey-weighted event-study and difference-in-differences on the NLSY79, comparing 2,026 displaced workers
-            with 1,056 continuously employed ones. Displaced workers were not behind before the layoff, then fell
-            behind and stayed behind.
+            with 1,056 continuously employed ones. Displaced workers were not behind before the layoff. Preliminary result: income falls about 0.6 log points
+            in the first five years versus controls (roughly 24&ndash;26% after modelling age profiles); long-run effects remain model-dependent.
           </p>
           <ul class="chips"><li>Python</li><li>Event study</li><li>Diff-in-diff</li></ul>
           <p style="margin:14px 0 0"><a href="https://github.com/rz2557/job-displacement-earnings" target="_blank" rel="noopener"><strong>View the code on GitHub &rarr;</strong></a></p>
@@ -109,10 +109,12 @@
             <h3>Data Science Intern</h3>
             <p class="org">Talabat (Delivery Hero) &middot; Dubai, UAE</p>
             <ul>
-              <li>Spotted that manual power analysis was holding experiments back: teams queued behind the experimentation team and some skipped it. Built and launched an R Shiny app that lets 15+ analysts self-serve across 300+ metrics, cutting power-analysis time by 60%.</li>
-              <li>Designed and built an end-to-end experimentation pipeline that automates SQL generation and BigQuery execution across multiple runtime windows, cutting manual analyst work by 40&ndash;60%.</li>
-              <li>Standardized experiment metric definitions by generating 1,000+ YAML files from component spreadsheets, so teams measure the same metric the same way.</li>
-              <li>Used AI coding agents to speed up prototyping and refactoring, and reviewed and tested all generated code.</li>
+              <li>Saw teams queue behind the experimentation team for power analysis, and some skip it. Built an R Shiny Experiment Design App so 15+ analysts self-serve power analysis across 300+ metrics in minutes (60% faster); most of the team now uses it.</li>
+              <li>Designed a four-module pipeline (YAML loader &rarr; dynamic SQL generator &rarr; BigQuery executor &rarr; statistics engine) that turns certified metric definitions into power curves across runtime windows, cutting manual analyst work by 40&ndash;60%.
+              </li>
+              <li>Implemented the statistics engine: delta-method standard errors for simple and ratio metrics and CUPED variance reduction (double residualization for ratio metrics), showing at design time how much power pre-experiment data adds.</li>
+              <li>Standardized experiment metric definitions across teams (1,000+ definitions in a ~1,200-metric certified repository), so teams measure the same metric the same way.</li>
+              <li>Used AI coding agents daily for prototyping and refactoring; reviewed and tested all generated code.</li>
             </ul>
           </div>
         </article>
