@@ -1,42 +1,33 @@
-// Update footer year automatically
-const footerYear = document.getElementById("footer-year");
-if (footerYear) {
-  footerYear.textContent = new Date().getFullYear();
+// Footer year
+const yr = document.getElementById("year");
+if (yr) yr.textContent = new Date().getFullYear();
+
+// Theme toggle (remembers choice; falls back silently if storage is blocked)
+const root = document.documentElement;
+const btn = document.getElementById("themeBtn");
+try {
+  const saved = localStorage.getItem("theme");
+  if (saved) root.setAttribute("data-theme", saved);
+} catch (e) {}
+if (btn) {
+  btn.addEventListener("click", () => {
+    const dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
 }
 
-// Initialize AOS (Animate on Scroll)
-document.addEventListener("DOMContentLoaded", function () {
-  AOS.init({
-    duration: 800,
-    once: true,
-  });
-});
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("contactForm");
-  const emailInput = document.getElementById("email");
-
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      // If the email input isn't valid, show the browser's validation UI
-      if (!emailInput.validity.valid) {
-        emailInput.reportValidity();
-        return;
-      }
-
-      // All good—go ahead and redirect
-      window.location.href = "thankyou.html";
+// Reveal on scroll
+const items = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     });
-  }
-
-  // (Optional) remove any “invalid” styling once the user starts typing again
-  emailInput.addEventListener("input", () => {
-    if (emailInput.validity.valid) {
-      emailInput.classList.remove("is-invalid");
-    }
-  });
-});
-
+  }, { threshold: 0.08 });
+  items.forEach((el) => io.observe(el));
+} else {
+  items.forEach((el) => el.classList.add("in"));
+}
